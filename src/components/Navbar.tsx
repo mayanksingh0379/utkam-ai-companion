@@ -49,9 +49,9 @@ const Navbar = () => {
             </Link>
           </div>
           
-          <Link to="/quiz">
+          <Link to="/auth">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground smooth-transition">
-              Get Started
+              Sign In
             </Button>
           </Link>
         </div>

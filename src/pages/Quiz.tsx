@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const questions = [
   {
@@ -37,19 +39,65 @@ const questions = [
 
 const Quiz = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [userId, setUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Check if user is logged in
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        toast({
+          title: "Please sign in",
+          description: "You need to be logged in to take the quiz.",
+        });
+        navigate("/auth");
+      } else {
+        setUserId(session.user.id);
+      }
+    });
+  }, [navigate, toast]);
 
   const handleAnswer = (answer: string) => {
     setAnswers({ ...answers, [currentQuestion]: answer });
+  };
+
+  const saveQuizResponse = async () => {
+    if (!userId) return;
+
+    try {
+      const { error } = await supabase.from("quiz_responses").insert({
+        user_id: userId,
+        goals: answers[0],
+        time_horizon: answers[1],
+        risk_appetite: answers[2],
+        market_preferences: [answers[3]],
+        experience_level: answers[4],
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Quiz completed!",
+        description: "Your preferences have been saved.",
+      });
+      navigate("/news");
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
 
   const handleNext = () => {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
-      // Quiz completed, redirect to news
-      navigate("/news");
+      // Quiz completed, save and redirect
+      saveQuizResponse();
     }
   };
 

@@ -24,15 +24,25 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link to="/chat">
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 py-6 rounded-full smooth-transition glow-cyan group"
-              >
-                Start Chatting
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 smooth-transition" />
-              </Button>
+            <Link to="/chat" className="w-full max-w-2xl">
+              <div className="relative w-full">
+                <input
+                  type="text"
+                  placeholder="Ask me about your investment goals..."
+                  className="w-full px-6 py-5 text-lg rounded-full border-2 border-border bg-background/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-accent smooth-transition hover:border-accent/50"
+                  onFocus={(e) => {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                  }}
+                />
+                <ArrowRight className="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              </div>
             </Link>
+          </div>
+          <div className="flex items-center justify-center gap-4 pt-4">
             <Link to="/quiz">
               <Button 
                 size="lg" 

@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import NewsPreview from "@/components/NewsPreview";
 import Features from "@/components/Features";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
@@ -9,6 +10,7 @@ const Home = () => {
     <div className="min-h-screen">
       <Navbar />
       <Hero />
+      <NewsPreview />
       <Features />
       <Newsletter />
       <Footer />
